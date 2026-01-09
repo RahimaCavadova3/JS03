@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>JS03</title>
+</head>
+<body>
+    <h2>Task 1</h2>
+    <input id="a" type="number" placeholder="Ədəd daxil edin"/>
+    <button id="isare" onclick="muqayiseEt()">?</button>
+    <input id="b" type="number" placeholder="Ədəd daxil edin"/>
+
+    <hr />
+
+    <h2>Task 2</h2>
+    <input id="a2" type="number" /> x²
+    <input id="b2" type="number" /> x
+    <input id="c2" type="number" /> = 0
+    <button onclick="kokuyoxla()">Kökü yoxla</button>
+    <h3 id="kok"></h3>
+
+    <hr />
+
+    
+    <h2>Task 3</h2>
+    İmtahan nəticənizi daxil edin: <input id="a3" type="text" />
+    <button onclick="balYoxla()">Yoxla</button>
+    <h3 id="veziyyet"></h3>
+
+    <hr />
+
+    <h2>Task 4</h2>
+    Bölünən: <input id="a4" type="number" placeholder="Ədəd daxil edin"/>
+    Bölən: <input id="b4" type="number" placeholder="Ədəd daxil edin" />
+    <button onclick="yoxla()">Bölünməni yoxla</button>
+    <h3 id="yaz"></h3>
+
+    
+
+    <script>
+        // Task 1 JS
+        let a = document.getElementById('a')
+        let b = document.getElementById('b')
+
+        function muqayiseEt(){
+            if(a.value > b.value){
+                isare.innerHTML = `>`
+            }else if(a.value < b.value){
+                isare.innerHTML = `<`
+            }else{
+                isare.innerHTML = `=`
+            }
+        }
+
+        // Task 2 JS
+        let a2 = document.getElementById('a2')
+        let b2 = document.getElementById('b2')
+        let c2 = document.getElementById('c2')
+
+        function kokuyoxla(){
+        if(((b2.value**2)-(4*a2.value*c2.value)) > 0){
+            kok.innerHTML = `İki müxtəlif kökü var`
+        }else if(((b2.value**2)-(4*a2.value*c2.value)) < 0){
+            kok.innerHTML = `Kökü yoxdur`
+        }else{
+            kok.innerHTML = `İki eyni kökü var`
+        }
+        }
+
+        // Task 3 JS
+        let a3 = document.getElementById('a3')
+        let veziyyet = document.getElementById('veziyyet')
+
+        function balYoxla(){
+            if(a3.value < 51){
+                veziyyet.innerHTML = `Kəsilib`
+            }else{
+                veziyyet.innerHTML = `Yaxşı`
+            }
+        }
+        
+        // Task 4 JS
+        let a4 = document.getElementById('a4')
+        let b4 = document.getElementById('b4')
+        let yaz = document.getElementById('yaz')
+
+        function yoxla(){
+            if(a4.value % b4.value == 0){
+                yaz.innerHTML = `Bəli, ${a4.value} ədədi ${b4.value} ədədinə tam bölünür.`
+            }else{
+                yaz.innerHTML = `${a4.value} ədədi ${b4.value} ədədinə tam bölünmür.`
+            }
+        }  
+    </script>
+</body>
+</html>
