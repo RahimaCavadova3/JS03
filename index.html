@@ -8,9 +8,9 @@
 </head>
 <body>
     <h2>Task 1</h2>
-    <input id="a" type="number" placeholder="Ədəd daxil edin"/>
+    <input id="a" type="number" />
     <button id="isare" onclick="muqayiseEt()">?</button>
-    <input id="b" type="number" placeholder="Ədəd daxil edin"/>
+    <input id="b" type="number" />
 
     <hr />
 
@@ -32,12 +32,20 @@
     <hr />
 
     <h2>Task 4</h2>
-    Bölünən: <input id="a4" type="number" placeholder="Ədəd daxil edin"/>
-    Bölən: <input id="b4" type="number" placeholder="Ədəd daxil edin" />
+    Bölünən: <input id="a4" type="number" />
+    Bölən: <input id="b4" type="number"  />
     <button onclick="yoxla()">Bölünməni yoxla</button>
     <h3 id="yaz"></h3>
 
-    
+    <hr />
+
+    <h2>Task 5</h2>
+    <input id="a5" type="number" />
+    <span id="muqayise1"></span>
+    <input id="b5" type="number" />
+    <span id="muqayise2"></span>
+    <input id="c5" type="number" />
+    <button onclick="muqayise()">Müqayisə et</button>
 
     <script>
         // Task 1 JS
@@ -92,7 +100,32 @@
             }else{
                 yaz.innerHTML = `${a4.value} ədədi ${b4.value} ədədinə tam bölünmür.`
             }
-        }  
+        }
+        
+        //Task 5 JS
+        let a5 = document.getElementById('a5')
+        let b5 = document.getElementById('b5')
+        let c5 = document.getElementById('c5')
+        let muqayise1 = document.getElementById('muqayise1')
+        let muqayise2 = document.getElementById('muqayise2')
+
+        function muqayise(){
+            if(a5.value < b5.value){
+                muqayise1.innerHTML = `<`
+            }else if(a5.value > b5.value){
+                muqayise1.innerHTML = `>`
+            }else{
+                muqayise1.innerHTML = `=`
+            } 
+            
+            if(b5.value < c5.value){
+                muqayise2.innerHTML = `<`
+            }else if(b5.value > c5.value){
+                muqayise2.innerHTML = `>`
+            }else{
+                muqayise2.innerHTML = `=`
+            }
+        }
     </script>
 </body>
 </html>

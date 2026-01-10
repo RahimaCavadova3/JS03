@@ -1,5 +1,6 @@
 input{
     text-align: right;
+    width: 30px;
 }
 h2{
     color: cadetblue;
@@ -9,9 +10,7 @@ hr{
     border: 1px solid rgb(115, 26, 26);
     
 }
-#a2, #b2, #c2{
-    width: 30px;
-}
+
 body{
     background-color: antiquewhite;
 }
